@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Vue Basic</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+</head>
+
+<body>
+    <div class="stars"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+
+    <div id="app">
+        <div class="top-buttons">
+            <button :class="{ active: activeTab === 'form' }" @click="activeTab = 'form'">
+                Form
+            </button>
+
+            <button :class="{ active: activeTab === 'data' }" @click="activeTab = 'data'">
+                Data
+            </button>
+        </div>
+
+
+        <div class="form-tab" v-show="activeTab === 'form'">
+            <form @submit.prevent="addUser">
+                <div class="form-heading">
+                    <h1>Registration form</h1>
+                </div>
+                <div class="form-container">
+                    <div class="col1">
+                        <div class="input-box fname " :class="{ error: fnameError, success: !fnameError && fname }">
+                            <label for="fname">First name </label>
+                            <input type="text" name="fname" placeholder="John" v-model.trim="fname">
+                            <i class="fas fa-check-circle"></i>
+                            <i class="fas fa-exclamation-circle"></i>
+                            <small>{{fnameError}}</small>
+                        </div>
+                        <div class="input-box lname " :class="{ error: lnameError, success: !lnameError && lname }">
+                            <label for="lname">Last name </label>
+                            <input type="text" name="lname" placeholder="Doe" v-model.trim="lname">
+                            <i class="fas fa-check-circle"></i>
+                            <i class="fas fa-exclamation-circle"></i>
+                            <small>{{lnameError}}</small>
+                        </div>
+                        <div class="input-box email" :class="{ error: emailError, success: !emailError && email }">
+                            <label for="email">Email </label>
+                            <input type="email" name="email" placeholder="john@xyz.com" v-model.lazy="email">
+                            <i class="fas fa-check-circle"></i>
+                            <i class="fas fa-exclamation-circle"></i>
+                            <small>{{emailError}}</small>
+                        </div>
+                        <div class="input-box phone" :class="{ error: phoneError, success: !phoneError && phone }">
+                            <label for="phone">Phone Number </label>
+                            <input type="tel" name="phone" placeholder="xxxxxxxxxx" v-model="phone">
+                            <i class="fas fa-check-circle"></i>
+                            <i class="fas fa-exclamation-circle"></i>
+                            <small>{{phoneError}}</small>
+                        </div>
+                    </div>
+                    <div class="col2">
+                        <div class="input-box city" :class="{ error: cityError, success: !cityError && city }">
+                            <label for="city">City </label> <select name="city" class="city-select" id="city"
+                                v-model="city">
+                                <option value="">Select City</option>
+                                <option value="Delhi">Delhi</option>
+                                <option value="Noida">Noida</option>
+                                <option value="Gurgaon">Gurgaon</option>
+                                <option value="Faridabad">Faridabad</option>
+                                <option value="Amritsar">Amritsar</option>
+                                <option value="Jalandhar">Jalandhar</option>
+                                <option value="Patna">Patna</option>
+                            </select> <br> <small>{{cityError}}</small>
+                            <i class="fas fa-check-circle"></i>
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+
+                        <div class="input-box gender input-col2"
+                            :class="{ error: genderError, success: !genderError && gender }">
+                            <label for="gender">Gender</label>
+                            <input type="radio" name="gender" value="male" id="male" v-model="gender">
+                            <label for="male" class="glabel">Male</label>
+                            <input type="radio" name="gender" value="female" id="female" v-model="gender">
+                            <label for="female" class="glabel">Female</label>
+                            <input type="radio" name="gender" value="other" id="other" v-model="gender">
+                            <label for="other" class="glabel">Other</label>
+                            <i class="fas fa-check-circle"></i>
+                            <i class="fas fa-exclamation-circle"></i>
+                            <small>{{genderError}}</small>
+                        </div>
+                        <div class="input-box dob input-col2" :class="{ error: dobError, success: !dobError && dob }">
+                            <label for="dob">Date of Birth </label>
+                            <input type="date" name="dob" v-model="dob">
+                            <i class="fas fa-check-circle"></i>
+                            <i class="fas fa-exclamation-circle"></i>
+                            <small>{{dobError}}</small>
+                        </div>
+                        <div class="input-box language input-col2"
+                            :class="{ error: langError, success: !langError && language.length }">
+
+                            <label>Language Known</label>
+
+                            <input type="checkbox" value="english" id="english" v-model="language">
+                            <label for="english" class="glabel">English</label>
+
+                            <input type="checkbox" value="hindi" id="hindi" v-model="language">
+                            <label for="hindi" class="glabel">Hindi</label>
+
+                            <input type="checkbox" value="punjabi" id="punjabi" v-model="language">
+                            <label for="punjabi" class="glabel">Punjabi</label>
+
+                            <input type="checkbox" value="bhojpuri" id="bhojpuri" v-model="language">
+                            <label for="bhojpuri" class="glabel">Bhojpuri</label>
+
+                            <br>
+
+                            <i class="fas fa-check-circle"></i>
+                            <i class="fas fa-exclamation-circle"></i>
+
+                            <small>{{ langError }}</small>
+                        </div>
+
+
+                    </div>
+
+                </div>
+                <div class="input-box address" :class="{ error: addressError, success: !addressError && address }">
+                    <label for="address">Address </label>
+                    <textarea name="address" rows="4" v-model.lazy="address">
+                    </textarea>
+                    <br>
+                    <i class="fas fa-check-circle"></i>
+                    <i class="fas fa-exclamation-circle"></i>
+                    <small>{{addressError}}</small>
+                </div>
+                <div class="button-group">
+                    <input type="submit" :value="editIndex !== null ? 'Update' : 'Register'" id="submit"
+                        :disabled="hasError">
+
+                    <button v-if="editIndex !== null" type="button" class="cancel-btn" @click="resetForm">
+                        Cancel
+                    </button>
+                </div>
+
+
+
+        </div>
+        <br>
+        <br>
+        <div class="data-tab" v-show="activeTab === 'data'">
+            <div class="data-layout">
+
+                <aside class="side-panel">
+                    <h3>Filter & Sort</h3>
+                    <div class="panel-group">
+                        <label class="panel-title">Filter by Gender</label>
+                        <div class="checkbox-group">
+                            <label>
+                                <input type="checkbox" value="Male" v-model="filters.genders">
+                                <span>Male</span>
+                            </label>
+                            <label>
+                                <input type="checkbox" value="Female" v-model="filters.genders">
+                                <span>Female</span>
+                            </label>
+                            <label>
+                                <input type="checkbox" value="Other" v-model="filters.genders">
+                                <span>Other</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="panel-group">
+                        <label class="panel-title">Filter by City</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" value="Delhi" v-model="filters.cities">
+                                <span>Delhi</span>
+                            </label>
+                            <label><input type="checkbox" value="Noida" v-model="filters.cities">
+                                <span>Noida</span></label>
+                            <label><input type="checkbox" value="Gurgaon" v-model="filters.cities">
+                                <span>Gurgaon</span></label>
+                            <label><input type="checkbox" value="Faridabad" v-model="filters.cities">
+                                <span>Faridabad</span></label>
+                            <label><input type="checkbox" value="Amritsar" v-model="filters.cities">
+                                <span>Amritsar</span></label>
+                            <label><input type="checkbox" value="Jalandhar"
+                                    v-model="filters.cities"><span>Jalandhar</span></label>
+                            <label><input type="checkbox" value="Patna" v-model="filters.cities">
+                                <span>Patna</span></label>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="panel-actions">
+                        <button class="btn-clear" @click="clearFilters">Clear Filters</button>
+                        <button class="btn-apply" @click="applyFilters">Apply</button>
+                    </div>
+                    <hr>
+                    <div class="panel-group">
+                        <label class="panel-title" for="sortBy">Sort By</label>
+                        <select id="sortBy" class="filter-select" v-model="sortBy" @change="applySort">
+                            <option value="">None</option>
+                            <option value="fname_asc">First Name (A → Z)</option>
+                            <option value="fname_desc">First Name (Z → A)</option>
+                            <option value="lname_asc">Last Name (A → Z)</option>
+                            <option value="lname_desc">Last Name (Z → A)</option>
+                            <option value="dob_old_new">DOB (Old → New)</option>
+                            <option value="dob_new_old">DOB (New → Old)</option>
+                            <option value="city_asc">City (A → Z)</option>
+                            <option value="city_desc">City (Z → A)</option>
+                        </select>
+                    </div>
+
+                </aside>
+
+
+                <div class="table-container">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Gender</th>
+                                <th>DOB</th>
+                                <th>Languages</th>
+                                <th>Address</th>
+                                <th>City</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr v-for="(user, index) in tableUsers" :key="index">
+                                <td>{{ user.fname }}</td>
+                                <td>{{ user.lname }}</td>
+                                <td>{{ user.email }}</td>
+                                <td>{{ user.phone }}</td>
+                                <td>{{ user.gender }}</td>
+                                <td>{{ user.dob }}</td>
+                                <td>{{ user.language.join(', ') }}</td>
+                                <td>{{ user.address }}</td>
+                                <td>{{ user.city }}</td>
+                                <td class="action-icons">
+                                    <i class="fa-solid fa-pen-to-square edit-icon" @click="editUser(index)"
+                                        title="Edit"></i>
+                                    <i class="fa-solid fa-trash delete-icon" @click="deleteUser(index)"
+                                        title="Delete"></i>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+
+        </div>
+    </div>
+    </form>
+
+    </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>

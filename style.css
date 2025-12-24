@@ -1,0 +1,576 @@
+body {
+  font-family: Arial;
+  background: #f5f5f5;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #0b0b2b, #1b2735 70%, #090a0f);
+  overflow: hidden;
+}
+
+.stars {
+  width: 1px;
+  height: 1px;
+  position: absolute;
+  background: white;
+  box-shadow: 2vw 5vh 2px white, 10vw 8vh 2px white, 15vw 15vh 1px white,
+    22vw 22vh 1px white, 28vw 12vh 2px white, 32vw 32vh 1px white,
+    38vw 18vh 2px white, 42vw 35vh 1px white, 48vw 25vh 2px white,
+    53vw 42vh 1px white, 58vw 15vh 2px white, 63vw 38vh 1px white,
+    68vw 28vh 2px white, 73vw 45vh 1px white, 78vw 32vh 2px white,
+    83vw 48vh 1px white, 88vw 20vh 2px white, 93vw 52vh 1px white,
+    98vw 35vh 2px white, 5vw 60vh 1px white, 12vw 65vh 2px white,
+    18vw 72vh 1px white, 25vw 78vh 2px white, 30vw 85vh 1px white,
+    35vw 68vh 2px white, 40vw 82vh 1px white, 45vw 92vh 2px white,
+    50vw 75vh 1px white, 55vw 88vh 2px white, 60vw 95vh 1px white,
+    65vw 72vh 2px white, 70vw 85vh 1px white, 75vw 78vh 2px white,
+    80vw 92vh 1px white, 85vw 82vh 2px white, 90vw 88vh 1px white,
+    95vw 75vh 2px white;
+  animation: twinkle 8s infinite linear;
+}
+
+.shooting-star {
+  position: absolute;
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(90deg, white, transparent);
+  animation: shoot 3s infinite ease-in;
+}
+
+.shooting-star:nth-child(1) {
+  top: 20%;
+  left: -100px;
+  animation-delay: 0s;
+}
+
+.shooting-star:nth-child(2) {
+  top: 35%;
+  left: -100px;
+  animation-delay: 1s;
+}
+
+.shooting-star:nth-child(3) {
+  top: 50%;
+  left: -100px;
+  animation-delay: 2s;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes shoot {
+  0% {
+    transform: translateX(0) translateY(0) rotate(25deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(120vw) translateY(50vh) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+/* Additional twinkling stars with different animation timing */
+.stars::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  background: white;
+  box-shadow: 8vw 12vh 2px white, 16vw 18vh 1px white, 24vw 25vh 2px white,
+    33vw 15vh 1px white, 41vw 28vh 2px white, 49vw 35vh 1px white,
+    57vw 22vh 2px white, 65vw 42vh 1px white, 73vw 28vh 2px white,
+    81vw 48vh 1px white, 89vw 32vh 2px white, 97vw 45vh 1px white,
+    3vw 68vh 2px white, 11vw 75vh 1px white, 19vw 82vh 2px white,
+    27vw 88vh 1px white, 35vw 72vh 2px white, 43vw 85vh 1px white,
+    51vw 92vh 2px white, 59vw 78vh 1px white;
+  animation: twinkle 6s infinite linear reverse;
+}
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;  
+}
+.form-container {
+    display: flex;
+    gap: 20px;
+}
+
+.form-container>div {
+    flex: 1;
+}
+
+.container {
+    width: auto;
+    height: auto;
+    padding: 30px;
+    background: #fff;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.container:hover {
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    transition: 0.3s ease-in-out;
+}
+
+.container div {
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+form .input-box {
+    width: 400px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    text-align: left;
+    margin-bottom: 10px;
+}
+
+form .input-box label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+form .input-box .glabel {
+    margin-right: 10px;
+    font-weight: 500;
+    display: inline;
+}
+
+form .input-box input[type="text"],
+form .input-box input[type="email"],
+form .input-box input[type="tel"] {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+form .input-box input[type="radio"] {
+    margin-right: 5px;
+}
+
+form .input-box label[for="male"],
+form .input-box label[for="female"] {
+    margin-right: 15px;
+}
+
+form input[type="submit"] {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    background: rgb(178, 221, 115);
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+form input[type="submit"]:hover {
+    background-color: #6ad141;
+}
+
+.container .address {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    text-align: left;
+    margin-bottom: 10px;
+}
+
+.container .address label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.container .address textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+form .input-box {
+    position: relative;
+    margin-bottom: 25px;
+    padding-bottom: 30px;
+}
+
+small {
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    visibility: hidden;
+    font-size: 14px;
+    padding-left: 10px;
+    padding-top: 20px;
+    margin-top: 10px;
+}
+
+.input-box.success input {
+    border-color: #2ecc71;
+}
+
+.input-box.error input {
+    border-color: #e74c3c;
+}
+
+.input-box.success i.fa-check-circle {
+    visibility: visible;
+    color: #2ecc71;
+}
+
+.input-box.error i.fa-exclamation-circle {
+    visibility: visible;
+    color: #e74c3c;
+}
+
+.input-box.error small {
+    visibility: visible;
+    color: #e74c3c;
+}
+
+.input-box.success small {
+    visibility: hidden;
+}
+
+.input-box i {
+    visibility: hidden;
+    position: absolute;
+    right: 20px;
+    top: 10px;
+}
+form .address {
+    width: 100% !important;
+}
+.city-select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    background-color: #fff;
+    color: #333;
+}
+input[type="date"] {
+    padding: 10px;
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    background-color: #fff;
+}
+textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+.form-heading{
+  width: 100%;
+  margin: 20px ;
+}
+.top-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+.top-buttons button {
+  padding: 10px 28px;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.top-buttons button:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.top-buttons button.active {
+  background: linear-gradient(135deg, #6ad141, #4caf50);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+.action-icons {
+  text-align: center;
+}
+
+.action-icons i {
+  cursor: pointer;
+  margin: 0 8px;
+  font-size: 16px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.edit-icon {
+  color: #4caf50;
+}
+
+.delete-icon {
+  color: #e74c3c;
+}
+
+.action-icons i:hover {
+  transform: scale(1.2);
+}
+.button-group {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.cancel-btn {
+  padding: 10px 28px;
+  border-radius: 30px;
+  border: 1px solid rgba(255,255,255,0.3);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cancel-btn:hover {
+  background: rgba(255,255,255,0.15);
+  transform: translateY(-2px);
+}
+
+
+body {
+    background: radial-gradient(circle at top, #0b0f2b, #050814);
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+
+.data-layout {
+    display: flex;
+    gap: 20px;
+    height: 480px;            
+    padding: 20px;
+}
+
+
+.side-panel {
+    width: 270px;
+    padding: 22px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(14px);
+    color: #ffffff;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.4);
+    height: 100%;
+    overflow-y: auto;
+}
+
+.side-panel h3 {
+    font-size: 18px;
+    margin-bottom: 18px;
+    letter-spacing: 0.5px;
+}
+
+
+.panel-group {
+    margin-bottom: 15px;
+}
+
+.panel-group label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: #cfd6ff;
+}
+
+.panel-group select {
+    width: 100%;
+    padding: 9px 10px;
+    border-radius: 9px;
+    background: #0f1630;
+    border: 1px solid #2e3a74;
+    color: #ffffff;
+    outline: none;
+}
+
+.side-panel hr {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    margin: 18px 0;
+}
+
+.table-container {
+    flex: 1;
+    overflow-y: auto;          
+    border-radius: 16px;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(12px);
+}
+
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #ffffff;
+}
+
+.users-table thead {
+    position: sticky;
+    top: 0;
+    background: #0f1630;
+    z-index: 2;
+}
+
+.users-table th,
+.users-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    text-align: left;
+    font-size: 14px;
+}
+
+.users-table tbody tr:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+.action-icons i {
+    cursor: pointer;
+    margin-right: 10px;
+    font-size: 16px;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.edit-icon {
+    color: #4dd0e1;
+}
+
+.delete-icon {
+    color: #ff6b6b;
+}
+
+.action-icons i:hover {
+    transform: scale(1.2);
+}
+.checkbox-group,
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.checkbox-group label,
+.radio-group label {
+  display: flex;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(15, 22, 48, 0.85);
+  border: 1px solid rgba(46, 58, 116, 0.6);
+  cursor: pointer;
+  font-size: 13px;
+  color: #dbe2ff;
+  transition: all 0.25s ease;
+}
+
+.checkbox-group label:hover,
+.radio-group label:hover {
+  border-color: #4dd0e1;
+}
+
+.checkbox-group input,
+.radio-group input {
+  display: none;
+}
+
+.checkbox-group span::before,
+.radio-group span::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 2px solid #4dd0e1;
+  margin-right: 10px;
+  display: inline-block;
+  transition: all 0.2s ease;
+}
+
+.radio-group span::before {
+  border-radius: 50%;
+}
+
+
+.checkbox-group input:checked + span::before,
+.radio-group input:checked + span::before {
+  background: #4dd0e1;
+  box-shadow: 0 0 8px rgba(77, 208, 225, 0.8);
+}
+
+.checkbox-group input:checked + span,
+.radio-group input:checked + span {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.panel-title {
+  font-size: 13px;
+  color: #aeb9ff;
+  margin-bottom: 6px;
+}
+
+.panel-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-clear {
+  flex: 1;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  border: none;
+}
+
+.btn-apply {
+  flex: 1;
+  padding: 8px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4dd0e1, #3f51b5);
+  color: #020412;
+  font-weight: 600;
+  border: none;
+}
